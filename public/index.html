@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>OG MISFITS</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 700px; margin: 40px auto; line-height: 1.6; }
+    button { padding: 10px 16px; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>OG MISFITS</h1>
+  <p>Buy the OG MISFITS Tee ($25.00)</p>
+  <button id="checkout">Checkout</button>
+  <script>
+    document.getElementById("checkout").addEventListener("click", async () => {
+      const res = await fetch("/create-checkout-session", { method: "POST" });
+      const data = await res.json();
+      if (data.url) window.location = data.url;
+      else alert("Could not start checkout.");
+    });
+  </script>
+</body>
+</html>
